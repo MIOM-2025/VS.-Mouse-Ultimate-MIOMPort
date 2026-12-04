@@ -88,10 +88,8 @@ function onPlayerHit(e) {
     if (isScallywag) {
         var totalWidth:Float = (separatedScore.length - 1) * 43;
         numBaseX = FlxG.width / 2 - totalWidth / 2;
-    } else if (midScroll) {
-        // 居中滚动：判定数字与判定图标保持同样的相对位置（数字左边缘对齐图标中心）
-        numBaseX = FlxG.width / 2;
     } else {
+        // 判定数字保持在判定图标右侧（原设计，勿动）
         numBaseX = comboGroup.x + 190;
     }
     // 应用额外 X 偏移
