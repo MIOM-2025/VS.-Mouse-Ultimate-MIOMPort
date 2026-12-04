@@ -50,7 +50,8 @@ function postCreate(){
     // Middle-scroll judgement line height: the strum line sits higher, around the middle.
     centerY = FlxG.height * 0.5 - 100;
     if (comboGroup != null) { defaultComboX = comboGroup.x; defaultComboY = comboGroup.y; }
-    for (h in [vmuBar, leftHealth, rightHealth, scoreTxt, missesTxt, iconBF, iconDad])
+    // scoreTxt / missesTxt 不放进 hudGroup：得分与 miss 全程固定在原位置，不随过场滑出。
+    for (h in [vmuBar, leftHealth, rightHealth, iconBF, iconDad])
         if (h != null) { hudGroup.push(h); hudBaseY.push(h.y); }
     for (h in [timeBar, timeBarBG, timeTxt])
         if (h != null) { timeGroup.push(h); timeBaseY.push(h.y); }
@@ -172,9 +173,9 @@ function beatHit(){
             // 箭头模式下箭头就是触控按钮，不能再左右移动，否则触控列会跟着跑。
             if (Options.hitboxMode != "Arrows") {
                 if (FlxG.save.data.middleScroll == true) {
-                    // ★ 敌方（CPU）大偏移 ±600，我方（玩家）小偏移 ±35 ★
+                    // ★ 敌方（CPU）大偏移 ±1200（右移距离翻两倍），我方（玩家）小偏移 ±35 ★
                     for (i in 0...cpuStrums.length) {
-                        var offset = (i < 2) ? -600 : 600;
+                        var offset = (i < 2) ? -1200 : 1200;
                         FlxTween.tween(cpuStrums.members[i], {x: baseCpu[i] + offset}, 1.45, {ease: FlxEase.quartInOut});
                     }
                     for (i in 0...playerStrums.length) {
@@ -190,7 +191,11 @@ function beatHit(){
                         FlxTween.tween(cpuStrums.members[i], {x: defaultCpuPos[i] - 400}, 1.45, {ease: FlxEase.quartInOut});
                     }
                     if (comboGroup != null) {
-                        FlxTween.tween(comboGroup, {x: FlxG.width * 0.5 - 190, y: FlxG.height * 0.5 - 60 + (Options.downscroll ? 150 : -150)}, 1.45, {ease: FlxEase.quartInOut});
+                        // 判定（文字+数字）要跟箭头一起移到屏幕正中：判定中心的居中高度 = 屏幕中心上下偏移，
+                        // 再减去判定自己在 comboGroup 上的生成偏移，这样 upscroll / downscroll 两种情况都落在居中位。
+                        var judgeCenterY:Float = FlxG.height * 0.5 + (Options.downscroll ? 80 : -80);
+                        var judgeSpawnY:Float = Options.downscroll ? 640 : 45;
+                        FlxTween.tween(comboGroup, {x: FlxG.width * 0.5 - 190, y: judgeCenterY - judgeSpawnY}, 1.45, {ease: FlxEase.quartInOut});
                     }
                 }
 

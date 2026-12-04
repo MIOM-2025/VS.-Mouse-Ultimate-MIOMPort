@@ -41,6 +41,13 @@ function onPlayerHit(e) {
         }
     }
 
+    // ---------- 居中滚动时的居中高度 ----------
+    // 判定图标居中高度：屏幕中心 + 上下滚动偏移
+    var midRatingY:Float = FlxG.height * 0.5 + (Options.downscroll ? 80 : -80);
+    // 判定数字必须与判定图标保持「不滚动时」的默认相对距离（up: +35 / down: -100），整体仍然停在居中位置。
+    // 注意：这里调的是判定数字，判定文字（图标）的居中位置不变。
+    var midNumY:Float = midRatingY + (Options.downscroll ? -100 : 35);
+
     // ---------- 额外偏移（仅 Legacy Welcome） ----------
     var xOffsetExtra:Float = 0;
     var yOffsetExtra:Float = 0;
@@ -54,7 +61,7 @@ function onPlayerHit(e) {
     var spawnY:Float = Options.downscroll ? 640 : 45;
     // 应用额外 X 偏移
     var finalRatingX:Float = centerX + xOffsetExtra;
-    var finalRatingY:Float = midScroll ? (FlxG.height * 0.5 + (Options.downscroll ? 80 : -80)) : (comboGroup.y + spawnY + yOffset + yAdjust + yOffsetExtra);
+    var finalRatingY:Float = midScroll ? midRatingY : (comboGroup.y + spawnY + yOffset + yAdjust + yOffsetExtra);
     CoolUtil.resetSprite(rating, finalRatingX, finalRatingY);
     CoolUtil.loadAnimatedGraphic(rating, Paths.image(pre + ratingName + suf));
 
@@ -81,6 +88,9 @@ function onPlayerHit(e) {
     if (isScallywag) {
         var totalWidth:Float = (separatedScore.length - 1) * 43;
         numBaseX = FlxG.width / 2 - totalWidth / 2;
+    } else if (midScroll) {
+        // 居中滚动：判定数字与判定图标保持同样的相对位置（数字左边缘对齐图标中心）
+        numBaseX = FlxG.width / 2;
     } else {
         numBaseX = comboGroup.x + 190;
     }
@@ -93,7 +103,7 @@ function onPlayerHit(e) {
 
         var numSpawnY:Float = Options.downscroll ? 540 : 80;
         var finalNumX:Float = numBaseX + (43 * i);
-        var finalNumY:Float = midScroll ? (FlxG.height * 0.5 + (Options.downscroll ? 150 : -150)) : (comboGroup.y + numSpawnY + yOffset + yAdjust + yOffsetExtra);
+        var finalNumY:Float = midScroll ? midNumY : (comboGroup.y + numSpawnY + yOffset + yAdjust + yOffsetExtra);
         CoolUtil.resetSprite(numScore, finalNumX, finalNumY);
 
         numScore.antialiasing = numAA;
