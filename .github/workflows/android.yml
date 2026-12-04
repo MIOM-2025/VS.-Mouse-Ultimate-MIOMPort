@@ -1,6 +1,9 @@
 name: Android Build
 
 on:
+  # 推到 main 就自动出安卓包，省得每次手动点 Run workflow。
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
