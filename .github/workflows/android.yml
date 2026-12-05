@@ -38,7 +38,7 @@ jobs:
     name: Android Build
     permissions:
       actions: write
-      contents: read
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -148,6 +148,22 @@ jobs:
         with:
           name: Codename Engine Android ${{ env.APP_VERSION }}
           path: export/release/android/bin/app/build/outputs/apk/release/*
+
+      # 直接发布到 Release：Actions artifact 下载必须登录，手机上不方便；
+      # Release 资源是公开直链，随时能下（mobile-latest 这个 tag 每次覆盖）。
+      - name: Publishing to Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mobile-latest
+          name: VMU Mobile 最新构建
+          body: |
+            自动构建（push 触发）
+            commit: ${{ github.sha }}
+            版本: ${{ env.APP_VERSION }}
+            run: #${{ github.run_number }}
+          files: export/release/android/bin/app/build/outputs/apk/release/*.apk
+          prerelease: false
 
       - name: Clear Previous Cache
         uses: actions/github-script@v6
