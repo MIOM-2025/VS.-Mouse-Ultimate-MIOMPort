@@ -26,7 +26,7 @@ var logoTransitionEase:FlxEaseFunction = FlxEase.cubeOut; // 改为 cubeOut，�
 function create() {
     if(!initialized) MusicBeatState.skipTransIn = true;
     MusicBeatTransition.script = 'data/stickerTransition';
-    FlxG.mouse.visible = true;  // 显示鼠标/触控点
+    FlxG.mouse.visible = false;  // 默认隐藏光标，需要时右键切出来
     textGroup = new FlxGroup();
     curWacky = FlxG.random.getObject(getIntroTextShit());
 
@@ -386,7 +386,7 @@ importScript("data/scripts/mainmenushit");
 
 public function moveToMainMenu(){
     createMainMenu();
-    FlxG.mouse.visible = true;
+    FlxG.mouse.visible = false;
     isInMainMenu = transitioning = skippedIntro = true;
     defaultScale = 0.7;
     FlxTween.cancelTweensOf(beginText);

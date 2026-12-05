@@ -185,7 +185,9 @@ class OptionsMenu extends TreeMenu {
 						Logs.warn("A checkbox option requires an \"id\" for option saving.");
 						continue;
 					}
-					options.push(new Checkbox(name, desc, node.att.id, null, FlxG.save.data));
+					// 立刻 flush：以前 mod 选项（Botplay/FPS/Modcharts 等）要等引擎自己保存，
+					// 直接杀掉应用就丢了。这里每次切换都写盘。
+					options.push(new Checkbox(name, desc, node.att.id, () -> { if (FlxG.save != null) FlxG.save.flush(); }, FlxG.save.data));
 				case "number":
 					if (!node.has.id) {
 						Logs.warn("A number option requires an \"id\" for option saving.");

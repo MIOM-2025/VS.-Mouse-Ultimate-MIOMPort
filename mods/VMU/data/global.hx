@@ -20,12 +20,15 @@ public static var click = Assets.getBitmapData(Paths.image('menus/cursor/click')
 public static var nope = Assets.getBitmapData(Paths.image('menus/cursor/nope'));
 public static var loading = Assets.getBitmapData(Paths.image('menus/cursor/loading'));
 
-FlxG.mouseControls = FlxG.mouse.enabled = FlxG.mouse.visible = true;
+// 默认不显示光标：游玩过程和进入歌曲前的过渡里都不该出现鼠标。
+// 需要光标时按一下右键（MusicBeatState.updateMobilePauseButton 里有切换）。
+FlxG.mouseControls = FlxG.mouse.enabled = true;
+FlxG.mouse.visible = false;
 FlxG.mouse.load(cursor, 0.5);
 FlxG.mouse.useSystemCursor = false;
 
 function preStateSwitch() {
-    FlxG.mouse.visible = true;
+    FlxG.mouse.visible = false;
     Framerate.instance.visible = false;
 }
 

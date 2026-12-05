@@ -23,8 +23,16 @@ function postCreate() {
     introVid.cameras = [camGame];
     introVid.antialiasing = true;
     introVid.alpha = 0;
-    // Draw the intro movie behind the characters instead of on top of them.
-    insert(0, introVid);
+    // 开场影片放在舞台背景之后、角色之前。
+    // 舞台把 outside/window/bg/bgStuff/fish 这些背景都 add 在 members 最前面，
+    // 原来 insert(0) 会把它压在整套背景底下，整首歌都看不到画面。
+    var bgIdx:Int = 6;
+    var fishSpr = stage.stageSprites.get('fish');
+    if (fishSpr != null) {
+        var idx:Int = members.indexOf(fishSpr);
+        if (idx >= 0) bgIdx = idx + 1;
+    }
+    insert(bgIdx, introVid);
 
 	video.load(Assets.getPath(Paths.video('loop1')), [':input-repeat=65535']);
 	video.antialiasing = true;

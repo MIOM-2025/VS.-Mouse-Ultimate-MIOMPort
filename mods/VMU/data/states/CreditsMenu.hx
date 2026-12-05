@@ -55,7 +55,7 @@ var mouseOverBack:Bool = false;
 
 function postCreate() {
     CoolUtil.playMusic(Paths.music("credits"), false, 1, true, 80);
-    FlxG.mouse.visible = true;
+    FlxG.mouse.visible = false;
 
     clubhouse = new FunkinSprite(-585, -900).loadSprite(Paths.image('menus/credits/CLUBHOUSE-si'));
     clubhouse.antialiasing = true;

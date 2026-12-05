@@ -217,8 +217,11 @@ function beatHit(curBeat:Int) {
             FlxTween.tween(boyfriend, {x: boyfriend.x + 1600, y:boyfriend.y + 200, alpha:0}, 1, {ease: FlxEase.quadInOut});
             FlxTween.tween(boyfriend.scale, {x: boyfriend.scale.x +2, y: boyfriend.scale.y + 2}, 1, {ease: FlxEase.quadInOut});
 
+            // bf / 唐老鸭这里必须和背景板用同一个相机（camGame）。
+            // 切到 camChar（zoom=1）后，camGame 又拉到 1.8，两个角色的缩放就和背景对不上，
+            // 看起来像放大后脱离了图层；留在 camGame 才能只保持它们在场景里的位置。
             for (i in [donaldChar, bfChar]){
-                i.camera = camChar;
+                i.cameras = [camGame];
             }
             FlxTween.tween(camGame, {zoom:1.8}, 1, {ease: FlxEase.quadInOut, onComplete: () -> {defaultCamZoom = 0.6;}});
             //FlxTween.tween(camGame.scroll, {y:camGame.scroll.y + 50}, 1, {ease: FlxEase.quadInOut, onComplete: () -> {defaultCamZoom = 1.2;}});
