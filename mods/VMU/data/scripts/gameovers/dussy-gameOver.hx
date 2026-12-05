@@ -11,7 +11,7 @@ function create(e) {
     FlxG.cameras.add(camDeath, false);
     
     video.load(Assets.getPath(Paths.file('videos/dussy.mp4')));
-    video.antialiasing = Options.antialiasing;
+    video.antialiasing = true;
     video.scale.set(1.25, 1.25);
     video.cameras = [camDeath];
     video.screenCenter();

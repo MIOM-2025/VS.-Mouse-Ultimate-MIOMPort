@@ -29,7 +29,7 @@ function showWarning() {
 	if (warningCam == null) {
 		warningCam = new FlxCamera();
 		warningCam.bgColor = FlxColor.TRANSPARENT;
-		warningCam.antialiasing = false;
+		warningCam.antialiasing = true;
 		FlxG.cameras.add(warningCam, false);
 		// 设置该摄像机为所有 UI 元素的默认摄像机（可选）
 		// 但我们显式设置每个元素的 cameras

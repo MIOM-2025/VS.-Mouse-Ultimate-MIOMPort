@@ -39,6 +39,7 @@ public var VideoHandler:T = { // Donde están las clases? Donde están mis Skibi
 		for (path in paths)
 		{
 			video = new FlxVideoSprite();
+			video.antialiasing = true;
 			video.load(Assets.getPath(Paths.video(path, ext)));
 			video.cameras = [camVideos];
 			video.bitmap.onEndReached.add(function()

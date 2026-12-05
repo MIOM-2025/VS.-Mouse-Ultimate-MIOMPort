@@ -21,13 +21,13 @@ function postCreate() {
     introVid.play();
     introVid.scrollFactor.set();
     introVid.cameras = [camGame];
-    introVid.antialiasing = Options.antialiasing;
+    introVid.antialiasing = true;
     introVid.alpha = 0;
     // Draw the intro movie behind the characters instead of on top of them.
     insert(0, introVid);
 
 	video.load(Assets.getPath(Paths.video('loop1')), [':input-repeat=65535']);
-	video.antialiasing = Options.antialiasing;
+	video.antialiasing = true;
     video.scrollFactor.set();
 	video.cameras = [camHUD];
 	video.blend = 9;

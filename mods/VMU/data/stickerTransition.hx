@@ -63,6 +63,7 @@ function regenStickers() {
         
         sticky.scale.set(1, 1);
         sticky.updateHitbox();
+        sticky.antialiasing = true;
         sticky.visible = false;
         sticky.angle = FlxG.random.int(-60, 70);
         
@@ -96,6 +97,7 @@ function regenStickers() {
     
     lastSticker.scale.set(1, 1);
     lastSticker.updateHitbox();
+    lastSticker.antialiasing = true;
     lastSticker.visible = false;
     lastSticker.screenCenter();
     grpStickers.add(lastSticker);
@@ -136,6 +138,7 @@ function degenStickers() {
         CoolUtil.loadAnimatedGraphic(sticky, Paths.image(prop.stickerPath));
         sticky.scale.set(prop.scale.x, prop.scale.y);
         sticky.updateHitbox();
+        sticky.antialiasing = true;
         sticky.angle = prop.angle;
         grpStickers.add(sticky);
     }

@@ -112,6 +112,7 @@ function postCreate(){
 
     hudBF = new Character(boyfriend.x, boyfriend.y - 80, boyfriend.curCharacter, true);
     hudBF.scale.set(1.2,1.2);
+    hudBF.antialiasing = true;
     hudBF.camera = camHUD;
     hudBF.alpha = 0;
     insert(4, hudBF);
@@ -122,6 +123,7 @@ function postCreate(){
     mickeyText = new FunkinSprite(mickTextX,mickTextY);
     mickeyText.loadSprite(Paths.image("game/mickeyText"));
     mickeyText.addAnim("anim","TextPop",24,false);
+    mickeyText.antialiasing = true;
     add(mickeyText);
     mickeyText.visible = false;
 }
@@ -188,7 +190,7 @@ function beatHit(){
                         FlxTween.tween(playerStrums.members[i], {x: centerPlayerPos[i]}, 1.45, {ease: FlxEase.quartInOut});
                     }
                     for (i in 0...cpuStrums.length) {
-                        FlxTween.tween(cpuStrums.members[i], {x: defaultCpuPos[i] - 400}, 1.45, {ease: FlxEase.quartInOut});
+                        FlxTween.tween(cpuStrums.members[i], {x: defaultCpuPos[i] - 800}, 1.45, {ease: FlxEase.quartInOut});
                     }
                     if (comboGroup != null) {
                         // 判定（文字+数字）要跟箭头一起移到屏幕正中：判定中心的居中高度 = 屏幕中心上下偏移，

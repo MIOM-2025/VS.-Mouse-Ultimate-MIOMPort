@@ -56,6 +56,7 @@ function postCreate() {
     psychScoreTxt = new FunkinText(0, 685, FlxG.width, "Score: 0 | Misses: 0 | Rating: N/A");
     psychScoreTxt.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, "center", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
     psychScoreTxt.borderSize = 1.25;
+    psychScoreTxt.antialiasing = true;
     psychScoreTxt.screenCenter(FlxAxes.X);
     if (downscroll) psychScoreTxt.y = 605;
     psychScoreTxt.cameras = [camHUD];

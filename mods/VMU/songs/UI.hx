@@ -15,6 +15,7 @@ public var timeBar:FlxBar;
 public var timeBarBG:FlxBar;
 public var timeTxt:FlxText;
 
+public var camCombo:FlxCamera;
 public var iconBF:HealthIcon;
 public var iconDad:HealthIcon;
 var goofyIcon, donaldIcon:HealthIcon;
@@ -79,7 +80,7 @@ function postCreate() {
     var prefix = isCrisis ? 'crisis' : 'vmu';
     vmuBar = new FlxSprite().loadGraphic(Paths.image('game/healthBars/' + prefix + 'HealthBar'));
     vmuBar.camera = vmuCam;
-    vmuBar.antialiasing = Options.antialiasing;
+    vmuBar.antialiasing = true;
     vmuBar.screenCenter(FlxAxes.X);
     
     vmuBar.y = isCrisis ? (FlxG.height - 695) : (Options.downscroll ? FlxG.height - 737.5 : FlxG.height - 162.5);
@@ -118,7 +119,7 @@ function postCreate() {
     timeTxt.camera = vmuCam;
     timeTxt.borderSize = 2;
     timeTxt.alpha = 0;
-    timeTxt.antialiasing = Options.antialiasing;
+    timeTxt.antialiasing = true;
     add(timeTxt);
 
     // ========== 修改：将 missesTxt 和 scoreTxt 的 Y 坐标固定为 150 ==========
@@ -136,7 +137,7 @@ if (Options.downscroll != true) {
         i.setFormat(Paths.font("WickedMouse.ttf"), 21, FlxColor.WHITE, FlxTextAlign.LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
         i.borderSize = 2;
         i.letterSpacing = 2;
-        i.antialiasing = Options.antialiasing;
+        i.antialiasing = true;
         i.camera = vmuCam;
     }
 
@@ -154,6 +155,7 @@ if (Options.downscroll != true) {
     for (a in allIcons) {
         var s:Float = (a == goofyIcon || a == donaldIcon) ? 0.8 : 0.9;
         a.scale.set(s, s);
+        a.antialiasing = true;
         a.camera = vmuCam;
         add(a);
     }

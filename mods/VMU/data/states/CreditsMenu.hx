@@ -58,6 +58,7 @@ function postCreate() {
     FlxG.mouse.visible = true;
 
     clubhouse = new FunkinSprite(-585, -900).loadSprite(Paths.image('menus/credits/CLUBHOUSE-si'));
+    clubhouse.antialiasing = true;
     clubhouse.updateHitbox();
     clubhouse.color = 0xFF636363;
 
@@ -67,7 +68,7 @@ function postCreate() {
     bg.blend = 14;
 
     for (i in [clubhouse, bg]) {
-        i.antialiasing = Options.antialiasing;
+        i.antialiasing = true;
         i.scrollFactor.set();
         add(i);
     }
@@ -87,6 +88,7 @@ function postCreate() {
     for (s in txtSettings) {
         s[0].setFormat(Paths.font("WickedMouse.ttf"), s[1], s[2], s[3]);
         s[0].setBorderStyle(FlxTextBorderStyle.OUTLINE, 0xFF000000, s[4]);
+        s[0].antialiasing = true;
         s[0].scrollFactor.set();
         add(s[0]);
     }
@@ -106,7 +108,7 @@ function postCreate() {
     miomText.setBorderStyle(FlxTextBorderStyle.OUTLINE, 0xFF000000, 2);
     miomText.scrollFactor.set();
     miomText.alpha = 0;
-    miomText.antialiasing = Options.antialiasing;
+    miomText.antialiasing = true;
     add(miomText);
 
     clickCounterText.alpha = 0.5;
@@ -117,7 +119,7 @@ function postCreate() {
 
     trophy = new FunkinSprite(FlxG.width - 1100, FlxG.height - 480).loadSprite(Paths.image('menus/credits/trophy'));
     trophy.scrollFactor.set();
-    trophy.antialiasing = Options.antialiasing;
+    trophy.antialiasing = true;
     trophy.scale.set(0, 0); 
     trophy.alpha = 0;
     add(trophy);
@@ -125,7 +127,7 @@ function postCreate() {
     // ---------- 创建 Back 按钮（左下角） ----------
     backButton = new FlxText(15, FlxG.height - 100, 0, "Back", 48);
     backButton.setFormat(Paths.font("WickedMouse.ttf"), 48, FlxColor.WHITE, "left");
-    backButton.antialiasing = Options.antialiasing;
+    backButton.antialiasing = true;
     backButton.borderStyle = FlxTextBorderStyle.OUTLINE;
     backButton.borderColor = FlxColor.BLACK;
     backButton.borderSize = 3;
@@ -158,7 +160,7 @@ function loadIcons() {
     for (i in 0...folderCounts[curSelected]) {
         var icon:FunkinSprite = new FunkinSprite();
         icon.loadGraphic(Paths.image("menus/credits/" + folders[curSelected] + "/" + (i + 1)));
-        icon.antialiasing = Options.antialiasing;
+        icon.antialiasing = true;
         icon.ID = i;
 
         icon.x = (FlxG.width / 2) - ((Math.min(folderCounts[curSelected], 7) - 1) * 75) + (i % 7 * 150) - (icon.width / 2);

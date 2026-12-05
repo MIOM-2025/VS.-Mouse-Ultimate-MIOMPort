@@ -22,6 +22,7 @@ public function createMainMenu() {
     versionText.text = "VS. Mouse Ultimate (Cancelled Build)\n" + "MIOM MobilePort\n" + "[TAB] Open Mods menu";
     versionText.setFormat(Paths.font("CreatoDisplay-ExtraBold.otf"), 16, 0xFFFFFFFF, "right");
     versionText.setBorderStyle(FlxTextBorderStyle.OUTLINE, 0xFF000000, 1.5);
+    versionText.antialiasing = true;
     versionText.y = 5;
     versionText.x = FlxG.width - versionText.width - 5;
     add(versionText);
@@ -46,7 +47,7 @@ public function createMainMenu() {
             trophy.scale.set(0.3, 0.3);
             trophy.updateHitbox();
             trophy.scrollFactor.set();
-            trophy.antialiasing = Options.antialiasing;
+            trophy.antialiasing = true;
 
             if (i >= 20) {
                 trophy.shader = rainbowShader;

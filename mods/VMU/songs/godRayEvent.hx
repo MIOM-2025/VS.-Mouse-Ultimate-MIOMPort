@@ -58,7 +58,7 @@ function update(elapsed:Float) {
             new FlxTimer().start(3, function(tmr2:FlxTimer) {
 
                 var eva:FlxSprite = new FlxSprite().loadGraphic(Paths.image('game/secret/eva'));
-                eva.antialiasing = Options.antialiasing;
+                eva.antialiasing = true;
                 eva.scrollFactor.set(0, 0);
                 eva.screenCenter();
                 eva.cameras = [evaCam]; 

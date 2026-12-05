@@ -38,7 +38,7 @@ function postCreate() {
 	poop.text = "";
 	poop.screenCenter(FlxAxes.X);
 	poop.y = healthBar.y + (Options.downScroll ? 65 : -65);
-	poop.antialiasing = Options.antialiasing;
+	poop.antialiasing = true;
 	poop.camera = camOther;
 	add(poop);
 }
@@ -55,7 +55,7 @@ function update(elapsed) {
 function showLyric(j) {
 	poop.text = StringTools.replace(j.lyric, "'", "");
 	poop.color = FlxColor.fromString(j.color);
-	poop.antialiasing = Options.antialiasing;
+	poop.antialiasing = true;
 	poop.screenCenter(FlxAxes.X);
 
 	subtitlemark.scale.set(poop.width + 20, poop.size + 8);

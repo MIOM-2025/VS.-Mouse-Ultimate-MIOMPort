@@ -74,7 +74,7 @@ function postCreate() {
         vfxSprites = [vehVignette, redVig, redGrad];
 
         for (s in vfxSprites) {
-            s.antialiasing = Options.antialiasing;
+            s.antialiasing = true;
             s.cameras = [camHUD];
             s.alpha = 0;
             insert(0, s);

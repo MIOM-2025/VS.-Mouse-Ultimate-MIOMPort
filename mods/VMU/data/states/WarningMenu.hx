@@ -33,7 +33,7 @@ function postCreate() {
     MusicBeatTransition.script = null;
     bg1 = new FlxBackdrop(Paths.image('pause/background-gray-2'));
     bg1.velocity.set(-50, -50);
-    bg1.antialiasing = Options.antialiasing;
+    bg1.antialiasing = true;
     bg1.alpha = 0;
     add(bg1);
 
@@ -59,7 +59,7 @@ function postCreate() {
         var letter = new FunkinText(currentX, 5, 0, char);
         letter.setFormat(Paths.font("WickedMouse.ttf"), 19, 0xFFFBFF00, "center", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
         letter.borderSize = 2;
-        letter.antialiasing = Options.antialiasing;
+        letter.antialiasing = true;
         promptGroup.add(letter);
         currentX += letter.width - 2;
     }
@@ -73,14 +73,14 @@ function postCreate() {
     yesBtn = new FunkinText(0, 0, 0, "Yes");
     yesBtn.setFormat(Paths.font("WickedMouse.ttf"), 30, FlxColor.WHITE, "center", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
     yesBtn.borderSize = 2;
-    yesBtn.antialiasing = Options.antialiasing;
+    yesBtn.antialiasing = true;
     yesBtn.alpha = 0;
     add(yesBtn);
 
     noBtn = new FunkinText(0, 0, 0, "No");
     noBtn.setFormat(Paths.font("WickedMouse.ttf"), 30, FlxColor.WHITE, "center", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
     noBtn.borderSize = 2;
-    noBtn.antialiasing = Options.antialiasing;
+    noBtn.antialiasing = true;
     noBtn.alpha = 0;
     add(noBtn);
 
@@ -96,7 +96,7 @@ function postCreate() {
 
 function createIcon(path:String):FunkinSprite {
     var icon = new FunkinSprite().loadGraphic(Paths.image(path));
-    icon.antialiasing = Options.antialiasing;
+    icon.antialiasing = true;
     icon.scale.set(0.125, 0.125);
     icon.updateHitbox();
     icon.screenCenter();
@@ -110,7 +110,7 @@ function createText(text:String, size:Int):FunkinText {
     txt.setFormat(Paths.font("WickedMouse.ttf"), size - 4, FlxColor.WHITE, "center", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
     txt.wordWrap = true; txt.autoSize = false;
     txt.borderSize = 2;
-    txt.antialiasing = Options.antialiasing;
+    txt.antialiasing = true;
     txt.alpha = 0;
     txt.screenCenter(FlxAxes.X);
 

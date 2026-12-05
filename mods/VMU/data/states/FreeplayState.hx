@@ -59,6 +59,7 @@ function postCreate() {
     bottomBar = new FlxSprite(0, FlxG.height - 30).makeGraphic(FlxG.width, 50, 0xFF000000);
     bottomBar.scrollFactor.set();
     bottomBar.alpha = 0.5;
+    bottomBar.antialiasing = true;
     add(bottomBar);
 
     // 英文滚动提示
@@ -68,14 +69,20 @@ function postCreate() {
     testText.setFormat(Paths.font("CreatoDisplay-ExtraBold.otf"), 24, 0xFFFFFFFF, "left");
     testText.scrollFactor.set();
     testText.alpha = 0.5;
+    testText.antialiasing = true;
     add(testText);
+
+    // 界面文字/图片统一强制抗锯齿
+    for (q in questions.members) if (q != null) q.antialiasing = true;
+    if (grpSongs != null) for (s in grpSongs.members) if (s != null) s.antialiasing = true;
+    if (iconArray != null) for (ic in iconArray) if (ic != null) ic.antialiasing = true;
 
     singleWidth = testText.width / 3;
 
     // 创建 Back 按钮（左下角）
     backButton = new FlxText(15, FlxG.height - 100, 0, "Back", 48);
     backButton.setFormat(Paths.font("WickedMouse.ttf"), 48, FlxColor.WHITE, "left");
-    backButton.antialiasing = Options.antialiasing;
+    backButton.antialiasing = true;
     backButton.borderStyle = FlxTextBorderStyle.OUTLINE;
     backButton.borderColor = FlxColor.BLACK;
     backButton.borderSize = 3;

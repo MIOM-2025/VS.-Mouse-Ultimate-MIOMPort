@@ -27,7 +27,7 @@ function create() {
 
 	video = new FlxVideoSprite(0, 0);
 	video.load(Assets.getPath(Paths.video('loop1')), [':input-repeat=65535']);
-	video.antialiasing = Options.antialiasing;
+	video.antialiasing = true;
 	video.play();
 	video.cameras = [camVideos];
 	video.blend = 9; // 0, 2, 8, 9, 12, 14
@@ -39,7 +39,7 @@ function create() {
 
 	video3 = new FlxVideoSprite(0, 0);
 	video3.load(Assets.getPath(Paths.video('loop3')), [':input-repeat=65535']);
-	video3.antialiasing = Options.antialiasing;
+	video3.antialiasing = true;
 	video3.play();
 	video3.cameras = [camVideos];
 	video3.blend = 9;
@@ -50,7 +50,7 @@ function create() {
 
 	video2 = new FlxVideoSprite(0, 0);
 	video2.load(Assets.getPath(Paths.video('loop2')), [':input-repeat=65535']);
-	video2.antialiasing = Options.antialiasing;
+	video2.antialiasing = true;
 	video2.play();
 	if(Options.gameplayShaders) video2.shader = linear;
 	video2.cameras = [camVideos];
@@ -86,6 +86,9 @@ function beatHit() {
 	switch (curBeat) {
 		case 112:
 			// loop1 shows together with loop2; loop3 keeps its own later call.
+			// 三条 loop 各自 load/play，解码启动有先后；淡入之前先把时间轴对齐，
+			// 否则紫色图层（loop1 / loop3）会比 loop2 晚出来一点点。
+			syncLoops();
 			FlxTween.tween(camVideos, {alpha: 1}, 0.5, {ease: FlxEase.quartOut});
 			FlxTween.tween(video2, {alpha: 1}, 0.5, {ease: FlxEase.quartOut});
 		case 176:
@@ -103,6 +106,16 @@ function stepHit() {
 	// First hide only 3 steps earlier than the original 144 (144*4 = 576).
 	if (curStep == 573)
 		FlxTween.tween(video, {alpha: 0}, 0.5, {ease: FlxEase.quartOut});
+}
+
+// 以 loop2 的时间轴为基准，把另外两条 loop 拉到同一个播放位置。
+function syncLoops() {
+	if (video2 == null || video2.bitmap == null) return;
+	var t:Float = video2.bitmap.time;
+	for (v in [video, video3]) {
+		if (v == null || v.bitmap == null) continue;
+		v.bitmap.time = t;
+	}
 }
 
 function fitVideo(vid) {

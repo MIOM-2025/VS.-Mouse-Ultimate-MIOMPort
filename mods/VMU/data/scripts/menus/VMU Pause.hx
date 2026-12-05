@@ -40,6 +40,7 @@ function create(e) {
     e.music = "breakfast";
 
     add(checker = new FlxBackdrop(Paths.image('pause/altChecker'))).alpha = 0;
+    checker.antialiasing = true;
     checker.velocity.set(-40, -40);
     checker.screenCenter(FlxAxes.X);
 
@@ -48,7 +49,7 @@ function create(e) {
         if (!Assets.exists(Paths.image(path))) continue;
 
         var render = new FunkinSprite().loadGraphic(Paths.image(path));
-        render.antialiasing = Options.antialiasing;
+        render.antialiasing = true;
         render.setGraphicSize(FlxG.width);
         render.updateHitbox();
         render.screenCenter();
@@ -68,6 +69,7 @@ function create(e) {
     board.camera = textCam;
     
     board.alpha = 0;
+    board.antialiasing = true;
     boardTargetScale = board.scale.y; 
     board.scale.y = 0;
 
@@ -79,6 +81,7 @@ function create(e) {
         var text = new FlxText(0, 120 + (i * 56), 0, e, 8);
         text.setFormat(Paths.font("WickedMouse.ttf"), 32, FlxColor.WHITE, "center", FlxTextBorderStyle.SHADOW, FlxColor.BLACK);
         text.borderSize = 2;
+        text.antialiasing = true;
         text.camera = textCam;
         if (isVehement) 
             text.x = board.x + (board.width / 2) - (text.width / 2);
@@ -99,6 +102,7 @@ function create(e) {
         txt.setFormat(Paths.font("WickedMouse.ttf"), 24, FlxColor.WHITE, d.a, Border.OUTLINE, 0xFF000000);
         txt.borderSize = 2;
         txt.alpha = 0;
+        txt.antialiasing = true;
         txt.cameras = [textCam];
         add(txt);
         txt.wordWrap = false; 

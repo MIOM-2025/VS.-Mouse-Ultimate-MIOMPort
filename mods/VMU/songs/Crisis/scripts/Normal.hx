@@ -94,7 +94,7 @@ function postCreate() {
 
         if (i != gf) {
             i.cameras = [camChar];
-            i.antialiasing = Options.antialiasing;
+            i.antialiasing = true;
             add(i);
         }
     }

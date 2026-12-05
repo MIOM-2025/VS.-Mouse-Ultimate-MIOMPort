@@ -11,11 +11,13 @@ function postCreate() {
     bgFade.screenCenter();
     bgFade.scrollFactor.set();
     bgFade.alpha = 0;
+    bgFade.antialiasing = true;
     cutscene.insert(0, bgFade);
 
     FlxTween.tween(bgFade,{alpha:0.7},1);
     
     text.alignment = 'center';
+    text.antialiasing = true;
 
     charName = new FunkinText(350,485,FlxG.width);
     cutscene.add(charName);
@@ -23,6 +25,7 @@ function postCreate() {
     charName.setFormat(Paths.font('WickedMouse.ttf'), 28, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
     charName.alignment = 'center';
     charName.borderSize = 2.5;
+    charName.antialiasing = true;
 
     //trace(cutscene.dialogueBox);
     MusicBeatTransition.script = null;

@@ -161,7 +161,7 @@ function create(e) {
     
     // 添加所有对象到状态
     for (i in [bg, mistFront, spotlight, deadBF, gameOverText, startFlag, timeBarBG, timeBar, timeTxt, deathPoint, subTxt, flagFinish]) {
-        i.antialiasing = Options.antialiasing;
+        i.antialiasing = true;
         i.cameras = [camDeath];
         if (i != startFlag && i != timeBar && i != timeBarBG && i != timeTxt && i != deathPoint && i != flagFinish) i.screenCenter();
         add(i);
@@ -174,7 +174,7 @@ function create(e) {
         var item = new FunkinText(0, 277.5 + (i * 60), FlxG.width, menuItems[i], 16);
         item.setFormat(Paths.font("WickedMouse.ttf"), 28, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
         item.cameras = [camDeath];
-        item.antialiasing = Options.antialiasing;
+        item.antialiasing = true;
         item.borderSize = 3;
         item.ID = i;
         item.alpha = 0;

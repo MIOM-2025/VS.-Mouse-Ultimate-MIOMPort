@@ -15,7 +15,7 @@ function create() {
 function postCreate() {
     jeff = new FunkinSprite(dad.x - 600, dad.y + 150);
     jeff.loadSprite(Paths.image('game/secret/jeff'));
-    jeff.antialiasing = Options.antialiasing;
+    jeff.antialiasing = true;
     jeff.flipX = true;
     add(jeff);
 

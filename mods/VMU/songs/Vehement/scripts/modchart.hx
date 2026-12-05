@@ -22,7 +22,11 @@ function create() {
     
     FlxG.cameras.add(camSustains, false);
     // Keep the judgement camera above every camera Vehement adds.
-    if (camCombo != null) { FlxG.cameras.remove(camCombo, false); FlxG.cameras.add(camCombo, false); }
+    // camCombo 由 songs/UI.hx 在 postCreate 里创建，create() 阶段它还是 null，
+    // 直接引用未注册的变量会让 hscript 抛 Unknown variable，所以延后一拍再重排。
+    new FlxTimer().start(0.1, function(_) {
+        if (camCombo != null) { FlxG.cameras.remove(camCombo, false); FlxG.cameras.add(camCombo, false); }
+    });
 }
 
 function onNoteCreation(event) {

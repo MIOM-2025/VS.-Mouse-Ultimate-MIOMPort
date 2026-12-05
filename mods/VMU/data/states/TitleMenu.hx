@@ -51,11 +51,12 @@ function create() {
     disneySpr.screenCenter();
     disneySpr.scale.set(0.8,0.8);
     disneySpr.y += 120;
+    disneySpr.antialiasing = true;
     add(disneySpr);
     disneySpr.visible = false;
 
     for (i in [clubhouse, logo, beginText]) {
-        i.antialiasing = Options.antialiasing;
+        i.antialiasing = true;
         i.alpha = 0;
         add(i);
     }
@@ -407,19 +408,20 @@ public function moveToMainMenu(){
         menuItem.ID = i;
         menuItems.add(menuItem);
         menuItem.scrollFactor.set();
-        menuItem.antialiasing = Options.antialiasing;
+        menuItem.antialiasing = true;
     }
 
     lock = new FunkinSprite();
     lock.loadGraphic(Paths.image(dir + 'lock'));
     lock.scale.set(0.5,0.5);
-    lock.antialiasing = Options.antialiasing;
+    lock.antialiasing = true;
     lock.visible = (!FlxG.save.data.freeplay);
     add(lock);
 
     explosion = new FunkinSprite();
     explosion.loadSprite(Paths.image(dir + 'explosion'));
     explosion.addAnim("anim","explosion",24,false);
+    explosion.antialiasing = true;
     explosion.animation.callback = () -> {
         if(explosion.animation.curAnim.curFrame == 10){
             lock.visible = false;
@@ -434,6 +436,7 @@ public function moveToMainMenu(){
     selection.setFormat(Paths.font("WickedMouse.ttf"), 28, 0xFFFFFFFF, "left", FlxTextBorderStyle.OUTLINE, 0xFF000000);
     selection.borderSize = 2;
     selection.angle = -90;
+    selection.antialiasing = true;
     add(selection);
     FlxTween.tween(selection, {x:40}, 1, {ease: FlxEase.quadInOut, type: FlxTween.PINGPONG});
 

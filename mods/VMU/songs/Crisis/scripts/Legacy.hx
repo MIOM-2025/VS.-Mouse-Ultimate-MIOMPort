@@ -35,7 +35,7 @@ function postCreate() {
     stage.stageSprites['goofy'].visible = false;
 
     vehementScary = new FunkinSprite(-325, -177.5, Paths.image('stages/clubhouse/vehVignette'));
-    vehementScary.antialiasing = Options.antialiasing;
+    vehementScary.antialiasing = true;
     vehementScary.cameras = [camHUD];
     vehementScary.scale.set(0.675, 0.675);
     vehementScary.alpha = 0.5;
@@ -44,14 +44,14 @@ function postCreate() {
     insert(0, vehementScary);
 
     mainVig = new FunkinSprite(0, 0, Paths.image('stages/clubhouse/altVig'));
-    mainVig.antialiasing = Options.antialiasing;
+    mainVig.antialiasing = true;
     mainVig.blend = BlendMode.ADD;
     mainVig.cameras = [camHUD];
     mainVig.alpha = 0.1;
     insert(0, mainVig);
 
     feralVig = new FunkinSprite(0, 0, Paths.image('stages/clubhouse/feralVig2'));
-    feralVig.antialiasing = Options.antialiasing;
+    feralVig.antialiasing = true;
     feralVig.cameras = [camHUD];
     feralVig.alpha = 0.1;
     feralVig.blend = BlendMode.ADD;
