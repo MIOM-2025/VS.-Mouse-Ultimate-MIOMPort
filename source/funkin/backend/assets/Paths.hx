@@ -24,11 +24,32 @@ class Paths
 		});
 	}
 
+	// ------------------------------------------------------------------
+	// 路径查询缓存（进歌加载优化）
+	// getPath 每次都要调 OpenFlAssets.exists()（Android 上是真实文件系统查询），
+	// 未命中还要按 PATHS_UNIX_FIX 逐段去 assetsTree 做大小写匹配 ——
+	// 后者要遍历所有已挂载的库，模组一多就是 O(库数 × 路径段数)。
+	// 进一首歌要查上千次路径，其中绝大多数是重复的同一批查询。
+	// 只缓存命中：未命中不缓存，避免模组在引擎启动之后才挂载时，
+	// 把「启动期查不到」的路径永久记死。模组重载时由 resetPathCache() 清空。
+	// ------------------------------------------------------------------
+	public static var pathCache:Map<String, String> = [];
+
+	public static function resetPathCache():Void {
+		pathCache.clear();
+	}
+
 	public static inline function getPath(file:String, ?library:String) {
 		var returnedPath:String = library != null ? '$library:assets/$library/$file' : 'assets/$file';
 		#if (sys && !windows)
+		if (pathCache.exists(returnedPath)) return pathCache.get(returnedPath);
+		final cacheKey:String = returnedPath;
+
 		returnedPath = Path.normalize(returnedPath);
-		if (OpenFlAssets.exists(returnedPath)) return returnedPath;
+		if (OpenFlAssets.exists(returnedPath)) {
+			pathCache.set(cacheKey, returnedPath);
+			return returnedPath;
+		}
 		var fixedPath:String = library != null ? '$library:assets/$library/' : 'assets/';
 		var parts:Array<String> = returnedPath.split("/");
 		for (it=>part in parts) {
@@ -43,7 +64,10 @@ class Paths
 				}
 			}
 		}
-		if (returnedPath.toLowerCase() == fixedPath.toLowerCase()) returnedPath = fixedPath;
+		if (returnedPath.toLowerCase() == fixedPath.toLowerCase()) {
+			returnedPath = fixedPath;
+			pathCache.set(cacheKey, returnedPath);
+		}
 		#end
 		return returnedPath;
 	}

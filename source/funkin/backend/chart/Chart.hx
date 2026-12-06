@@ -165,9 +165,30 @@ class Chart {
 		return data;
 	}
 
+	// ------------------------------------------------------------------
+	// 谱面解析缓存（进歌加载优化）
+	// FreeplayState 选中歌曲时解析一次，PlayState 进歌时又解析一次；
+	// 每次都要走 json 读取 + LEGACY 逐 note 转换 + meta 二次解析 + events 读取。
+	// 缓存键 = 歌名|难度|变体。模组重载时由 clearChartCache() 清空。
+	// ------------------------------------------------------------------
+	static var __chartCache:Map<String, ChartData> = [];
+
+	public static function clearChartCache():Void {
+		__chartCache.clear();
+	}
+
 	public static function parse(songName:String, ?difficulty:String, ?variant:String):ChartData {
 		if (difficulty == null) difficulty = Flags.DEFAULT_DIFFICULTY;
 
+		final cacheKey = '$songName|$difficulty|$variant';
+		if (__chartCache.exists(cacheKey)) return __chartCache.get(cacheKey);
+
+		final parsed = __parseUncached(songName, difficulty, variant);
+		__chartCache.set(cacheKey, parsed);
+		return parsed;
+	}
+
+	static function __parseUncached(songName:String, difficulty:String, ?variant:String):ChartData {
 		var chartPath = Paths.chart(songName, difficulty, variant);
 		var base:ChartData = {
 			strumLines: [],

@@ -1,6 +1,7 @@
 package funkin.backend.assets;
 
 import flixel.util.FlxSignal.FlxTypedSignal;
+import funkin.backend.chart.Chart;
 import funkin.backend.system.MainState;
 import funkin.backend.utils.CoolUtil;
 import haxe.ds.StringMap;
@@ -71,6 +72,10 @@ class ModsFolder {
 	 */
 	public static function switchMod(mod:String) {
 		Options.lastLoadedMod = currentModFolder = mod;
+		// 换模组会让整个资源树变化，之前缓存下来的路径和谱面必须作废，
+		// 否则新模组会命中旧模组的缓存结果。
+		Paths.resetPathCache();
+		Chart.clearChartCache();
 		reloadMods();
 		if(mod == null) {
 			mod = "(default)";
