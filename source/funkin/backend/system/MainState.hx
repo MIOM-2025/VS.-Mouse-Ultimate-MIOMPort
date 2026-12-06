@@ -44,6 +44,9 @@ class MainState extends FlxState {
 		FlxG.sound.destroy(true);
 
 		Paths.assetsTree.reset();
+		// 资源树重建（所有库卸载再重加）后，之前缓存的路径与谱面可能指向已卸载的库，一并作废。
+		Paths.resetPathCache();
+		funkin.backend.chart.Chart.clearChartCache();
 
 		#if MOD_SUPPORT
 		inline function isDirectory(path:String):Bool
